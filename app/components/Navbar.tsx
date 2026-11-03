@@ -8,7 +8,7 @@ export function Navbar() {
         <a href="/cv-perso" className="text-cyan-50">
           Mon CV
         </a>
-        <a href="/blog" className="text-cyan-50">
+        <a href="/my-blog" className="text-cyan-50">
           Mon blog
         </a>
       </ul>
