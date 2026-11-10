@@ -1,6 +1,6 @@
 "use server";
 
-import { cacheTag, revalidateTag, updateTag } from "next/cache";
+import { cacheTag, updateTag } from "next/cache";
 
 export type Article = {
   id: number;
@@ -20,9 +20,9 @@ export async function getArticle() {
 export async function createArticle(form: FormData) {
   const titre = form.get("titre")?.toString();
   const date = form.get("date")?.toString();
-  const texte = form.get("article")?.toString();
+  const texte = form.get("texte")?.toString();
 
   if (!titre || !date || !texte) return;
   blog.push({ id: Date.now(), titre, date, texte });
-  updateTag("my-blog");
+  updateTag("blog");
 }
