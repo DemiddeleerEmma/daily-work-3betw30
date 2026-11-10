@@ -1,5 +1,7 @@
 "use server";
 
+import { db } from "@/db";
+import { blogTable } from "@/db/schema";
 import { cacheTag, updateTag } from "next/cache";
 
 export type Article = {
@@ -9,12 +11,11 @@ export type Article = {
   texte: string;
 };
 
-const blog: Article[] = [];
-
 export async function getArticle() {
   "use cache";
   cacheTag("blog");
-  return blog;
+  const results = await db.select().from(blogTable);
+  return results;
 }
 
 export async function createArticle(form: FormData) {
@@ -23,6 +24,6 @@ export async function createArticle(form: FormData) {
   const texte = form.get("texte")?.toString();
 
   if (!titre || !date || !texte) return;
-  blog.push({ id: Date.now(), titre, date, texte });
+  await db.insert(blogTable).values({ titre, date, texte });
   updateTag("blog");
 }

@@ -1,7 +1,9 @@
-import { boolean, pgTable, text, uuid } from "drizzle-orm/pg-core";
+import { pgTable, text, uuid } from "drizzle-orm/pg-core";
 
-export const tasksTable = pgTable("tasks", {
+export const blogTable = pgTable("Article", {
   id: uuid().defaultRandom().primaryKey(),
-  title: text().notNull(),
-  done: boolean().default(false).notNull(),
+  titre: text().notNull(),
+  date: text().notNull(),
+  texte: text().notNull(),
 });
+export type Article = typeof blogTable.$inferSelect;
