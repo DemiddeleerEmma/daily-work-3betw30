@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  output: "standalone",
+  serverExternalPackages: ["pg", "drizzle-orm"],
   experimental: {
     agentFeedback: true,
   },
