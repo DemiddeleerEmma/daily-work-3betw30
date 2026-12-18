@@ -52,12 +52,10 @@ const EVENEMENTS = [
   { nom: "les vacances d'été", emoji: "🏖️", mois: 7, jour: 1 },
 ];
 
-/** Une citation tirée au hasard. */
 function citationAuHasard() {
   return CITATIONS[Math.floor(Math.random() * CITATIONS.length)];
 }
 
-/** Nombre de jours entre aujourd'hui et la prochaine date (mois, jour). */
 function joursAvant(maintenant: Date, mois: number, jour: number) {
   const aujourdhui = Date.UTC(
     maintenant.getFullYear(),
@@ -70,9 +68,8 @@ function joursAvant(maintenant: Date, mois: number, jour: number) {
   return Math.round((cible - aujourdhui) / 86_400_000);
 }
 
-/** Tout ce qui change à chaque visite : statistiques, citation, comptes à rebours. */
 export async function Stats() {
-  await connection(); // calculé à chaque requête, jamais pendant le build
+  await connection();
 
   const [{ total }] = await db.select({ total: count() }).from(blogTable);
   const [dernier] = await db
@@ -83,7 +80,7 @@ export async function Stats() {
 
   const citation = citationAuHasard();
   const maintenant = new Date();
-  const progression = Math.min(100, total * 10); // 10 articles = 100 %
+  const progression = Math.min(100, total * 10);
 
   return (
     <>

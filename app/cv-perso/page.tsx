@@ -110,7 +110,6 @@ function CvContenu() {
   );
 }
 
-/** Le CV est réservé aux utilisateurs connectés. */
 export default function PersonnalCV() {
   return (
     <Suspense fallback={<p className="p-6 text-center">Chargement…</p>}>

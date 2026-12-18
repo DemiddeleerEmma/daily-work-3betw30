@@ -12,8 +12,6 @@ function extrait(texte: string) {
     : texte;
 }
 
-// Lit la base de données : doit s'exécuter à la requête, jamais pendant `next build`
-// (en Docker, la base n'est pas joignable au moment du build).
 async function ListeArticles() {
   await connection();
   const articles = await getArticles();
@@ -62,7 +60,6 @@ export default function BlogPage() {
     <Suspense
       fallback={<p className="text-center text-gray-500">Chargement…</p>}
     >
-      {/* Réservé aux utilisateurs connectés : rien n'est calculé sinon */}
       <Protege>
         <div className="mb-8 flex justify-end">
           <Link

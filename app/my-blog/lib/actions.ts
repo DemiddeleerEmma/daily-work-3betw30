@@ -8,7 +8,6 @@ import { blogTable } from "@/db/schema";
 import { getCurrentUser } from "@/app/lib/session";
 import { isValidId } from "./articles";
 
-/** Refuse l'action si personne n'est connecté. */
 async function exigerConnexion() {
   if (!(await getCurrentUser())) redirect("/login");
 }
@@ -20,7 +19,6 @@ function lireFormulaire(form: FormData) {
   return { titre, texte };
 }
 
-/** Publie un article (la date de publication est posée automatiquement) puis redirige vers sa fiche. */
 export async function createArticle(form: FormData) {
   await exigerConnexion();
   const champs = lireFormulaire(form);
@@ -35,7 +33,6 @@ export async function createArticle(form: FormData) {
   redirect(`/my-blog/${created.id}`);
 }
 
-/** Modifie le titre et le texte d'un article (la date de publication ne change pas). */
 export async function updateArticle(id: string, form: FormData) {
   await exigerConnexion();
   const champs = lireFormulaire(form);
@@ -47,7 +44,6 @@ export async function updateArticle(id: string, form: FormData) {
   redirect(`/my-blog/${id}`);
 }
 
-/** Supprime un article puis redirige vers la liste. */
 export async function deleteArticle(id: string) {
   await exigerConnexion();
   if (!isValidId(id)) return;

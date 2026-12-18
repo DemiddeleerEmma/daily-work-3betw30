@@ -7,7 +7,6 @@ type AuthFormProps = {
   libelleBouton: string;
 };
 
-/** Formulaire partagé par /login et /register. */
 export function AuthForm({ titre, action, libelleBouton }: AuthFormProps) {
   return (
     <form

@@ -22,7 +22,6 @@ export function Navbar() {
           </Link>
         </li>
         <li>
-          {/* Lit le cookie : rendu à la requête, d'où le Suspense */}
           <Suspense fallback={null}>
             <UserMenu />
           </Suspense>

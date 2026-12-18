@@ -5,7 +5,6 @@ import { DoitEtreConnecte } from "../_components/DoitEtreConnecte";
 import { createArticle } from "../lib/actions";
 import { getCurrentUser } from "@/app/lib/session";
 
-// Lit le cookie de session : rendu à la requête, dans le <Suspense>.
 async function FormulaireCreation() {
   if (!(await getCurrentUser())) return <DoitEtreConnecte />;
 

@@ -8,7 +8,6 @@ type ArticleFormProps = {
   valeurs?: { titre: string; texte: string };
 };
 
-/** Formulaire partagé par /my-blog/new (vide) et /my-blog/[id]/edit (prérempli). */
 export function ArticleForm({
   titreFormulaire,
   action,

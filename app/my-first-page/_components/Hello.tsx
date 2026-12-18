@@ -1,6 +1,5 @@
 import { getCurrentUser } from "@/app/lib/session";
 
-/** Le tout premier composant du cours… version améliorée : il connaît ton nom ! */
 export async function Hello() {
   const user = await getCurrentUser();
   return (

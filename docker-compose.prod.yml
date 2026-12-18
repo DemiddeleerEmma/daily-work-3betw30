@@ -6,7 +6,6 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER is required}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
       POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB is required}
-    # PostgreSQL n'est PAS exposé sur l'hôte en production (réseau interne Docker uniquement)
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -29,7 +28,6 @@ services:
     ports:
       - "${APP_PORT:-3000}:3000"
     labels:
-      # Opt-in utilisé uniquement si vous activez l'alternative Watchtower
       - "com.centurylinklabs.watchtower.enable=true"
     networks:
       - backend

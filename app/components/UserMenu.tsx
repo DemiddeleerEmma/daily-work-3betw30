@@ -2,7 +2,6 @@ import Link from "next/link";
 import { getCurrentUser } from "../lib/session";
 import { logout } from "../lib/auth";
 
-/** Affiche « Connexion / Inscription » ou l'utilisateur connecté + Déconnexion. */
 export async function UserMenu() {
   const user = await getCurrentUser();
 

@@ -167,7 +167,6 @@ const FUN_FACTS = [
 
 const NOMBRE_AFFICHE = 6;
 
-/** Mélange une copie de la liste (algorithme de Fisher-Yates) et garde les n premiers. */
 function tirerAuHasard<T>(liste: T[], n: number): T[] {
   const copie = [...liste];
   for (let i = copie.length - 1; i > 0; i--) {
@@ -177,9 +176,8 @@ function tirerAuHasard<T>(liste: T[], n: number): T[] {
   return copie.slice(0, n);
 }
 
-/** Six fun facts différents à chaque visite. */
 export async function FunFacts() {
-  await connection(); // tiré au hasard à chaque requête, jamais pendant le build
+  await connection();
 
   const facts = tirerAuHasard(FUN_FACTS, NOMBRE_AFFICHE);
 

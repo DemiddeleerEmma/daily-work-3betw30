@@ -1,10 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Script de déploiement manuel sur la VM (Phase 1)
-# Usage :
-#   ./deploy/deploy-manual.sh            -> déploie le tag latest
-#   ./deploy/deploy-manual.sh sha-7f3a9c2 -> déploie un tag spécifique (ou rollback)
 
 TAG="${1:-latest}"
 export IMAGE_TAG="$TAG"

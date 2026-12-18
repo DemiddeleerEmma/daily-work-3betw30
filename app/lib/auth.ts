@@ -9,7 +9,6 @@ import { usersTable } from "@/db/schema";
 
 const LOGIN_RE = /^[a-zA-Z0-9_.-]{3,30}$/;
 
-/** Crée le cookie de session signé : "login;signature". */
 async function ouvrirSession(login: string) {
   const secret = process.env.SECRET;
   if (!secret)
@@ -18,14 +17,13 @@ async function ouvrirSession(login: string) {
   const signature = await hash(secret + login, 10);
   const cookieStore = await cookies();
   cookieStore.set("session", `${login};${signature}`, {
-    httpOnly: true, // inaccessible au JavaScript du navigateur
+    httpOnly: true,
     sameSite: "lax",
     path: "/",
-    maxAge: 60 * 60 * 24 * 7, // 7 jours
+    maxAge: 60 * 60 * 24 * 7,
   });
 }
 
-/** Inscription : le mot de passe est salé et haché avant d'être stocké. */
 export async function register(form: FormData) {
   const login = String(form.get("login")).trim();
   const password = String(form.get("password"));
@@ -49,7 +47,6 @@ export async function register(form: FormData) {
   redirect("/my-blog");
 }
 
-/** Connexion : on compare le mot de passe tapé avec le hash enregistré. */
 export async function login(form: FormData) {
   const login = String(form.get("login")).trim();
   const password = String(form.get("password"));
@@ -67,7 +64,6 @@ export async function login(form: FormData) {
   redirect("/my-blog");
 }
 
-/** Déconnexion : on supprime le cookie. */
 export async function logout() {
   const cookieStore = await cookies();
   cookieStore.delete("session");

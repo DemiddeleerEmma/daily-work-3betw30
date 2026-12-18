@@ -1,14 +1,9 @@
-# =============================================================================
-# Multi-stage Dockerfile for Next.js 15 (standalone) + Drizzle ORM
-# =============================================================================
 
-# --- Stage 1: Install dependencies (cached unless lockfile changes) ---
 FROM node:24-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
-# --- Stage 2: Build Next.js standalone bundle ---
 FROM node:24-alpine AS builder
 WORKDIR /app
 ARG APP_VERSION=dev
@@ -19,7 +14,6 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
 
-# --- Stage 3: Minimal non-root production runtime ---
 FROM node:24-alpine AS runner
 WORKDIR /app
 
@@ -33,7 +27,6 @@ ENV APP_VERSION=$APP_VERSION
 RUN addgroup --system --gid 1001 nodejs \
   && adduser --system --uid 1001 nextjs
 
-# Standalone server, static assets, Drizzle migrations & entrypoint
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static

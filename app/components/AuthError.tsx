@@ -5,7 +5,6 @@ const MESSAGES: Record<string, string> = {
   exists: "Cet identifiant est déjà utilisé.",
 };
 
-/** Affiche le message d'erreur passé dans l'URL (?error=...). */
 export async function AuthError({
   searchParams,
 }: {

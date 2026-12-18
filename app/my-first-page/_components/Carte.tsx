@@ -1,4 +1,3 @@
-/** Carte réutilisable : un emoji animé, un titre et un contenu. */
 export function Carte({
   emoji,
   titre,

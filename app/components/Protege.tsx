@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { getCurrentUser } from "../lib/session";
 
-/** Affiche son contenu seulement si un utilisateur est connecté. */
 export async function Protege({ children }: { children: React.ReactNode }) {
   const user = await getCurrentUser();
 

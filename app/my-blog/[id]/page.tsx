@@ -6,7 +6,6 @@ import { DoitEtreConnecte } from "../_components/DoitEtreConnecte";
 import { getArticleById, isValidId } from "../lib/articles";
 import { getCurrentUser } from "@/app/lib/session";
 
-// `params` est lu dans le composant enveloppé par <Suspense> : la page est rendue à la requête.
 async function FicheArticle({ params }: { params: Promise<{ id: string }> }) {
   const user = await getCurrentUser();
   if (!user) return <DoitEtreConnecte />;
