@@ -11,7 +11,11 @@ export default function LoginPage(props: PageProps<"/login">) {
         <Suspense fallback={null}>
           <AuthError searchParams={props.searchParams} />
         </Suspense>
-        <AuthForm titre="Connexion" action={login} libelleBouton="Se connecter" />
+        <AuthForm
+          titre="Connexion"
+          action={login}
+          libelleBouton="Se connecter"
+        />
         <p className="mt-4 text-sm text-gray-400">
           Pas encore de compte ?{" "}
           <Link href="/register" className="text-emerald-400 hover:underline">

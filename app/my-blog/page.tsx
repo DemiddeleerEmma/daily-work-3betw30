@@ -20,9 +20,7 @@ async function ListeArticles() {
 
   if (articles.length === 0) {
     return (
-      <p className="text-center text-gray-500">
-        Aucun article pour le moment.
-      </p>
+      <p className="text-center text-gray-500">Aucun article pour le moment.</p>
     );
   }
 

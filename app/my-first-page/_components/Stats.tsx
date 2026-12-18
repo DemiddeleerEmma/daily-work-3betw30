@@ -65,7 +65,8 @@ function joursAvant(maintenant: Date, mois: number, jour: number) {
     maintenant.getDate(),
   );
   let cible = Date.UTC(maintenant.getFullYear(), mois - 1, jour);
-  if (cible < aujourdhui) cible = Date.UTC(maintenant.getFullYear() + 1, mois - 1, jour);
+  if (cible < aujourdhui)
+    cible = Date.UTC(maintenant.getFullYear() + 1, mois - 1, jour);
   return Math.round((cible - aujourdhui) / 86_400_000);
 }
 
@@ -114,7 +115,9 @@ export async function Stats() {
               {dernier.titre}
             </Link>
           ) : (
-            <p className="text-gray-400">Pas encore d&apos;article… à toi de jouer !</p>
+            <p className="text-gray-400">
+              Pas encore d&apos;article… à toi de jouer !
+            </p>
           )}
         </Carte>
 
@@ -133,7 +136,9 @@ export async function Stats() {
             <Carte emoji={evenement.emoji} titre={`Avant ${evenement.nom}`}>
               <p className="text-4xl font-extrabold text-white">
                 {joursAvant(maintenant, evenement.mois, evenement.jour)}
-                <span className="ml-2 text-lg font-normal text-gray-400">jours</span>
+                <span className="ml-2 text-lg font-normal text-gray-400">
+                  jours
+                </span>
               </p>
             </Carte>
           </li>

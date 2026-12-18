@@ -11,7 +11,11 @@ export default function RegisterPage(props: PageProps<"/register">) {
         <Suspense fallback={null}>
           <AuthError searchParams={props.searchParams} />
         </Suspense>
-        <AuthForm titre="Inscription" action={register} libelleBouton="Créer mon compte" />
+        <AuthForm
+          titre="Inscription"
+          action={register}
+          libelleBouton="Créer mon compte"
+        />
         <p className="mt-4 text-sm text-gray-400">
           Déjà un compte ?{" "}
           <Link href="/login" className="text-emerald-400 hover:underline">

@@ -11,7 +11,9 @@ export async function Hello() {
           content de te revoir ! 👋
         </>
       ) : (
-        <>Bonjour, visiteur mystère 🕵️ Connecte-toi pour que je te reconnaisse.</>
+        <>
+          Bonjour, visiteur mystère 🕵️ Connecte-toi pour que je te reconnaisse.
+        </>
       )}
     </p>
   );

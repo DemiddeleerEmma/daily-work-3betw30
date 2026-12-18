@@ -17,7 +17,12 @@ export function AuthForm({ titre, action, libelleBouton }: AuthFormProps) {
       <h1 className="text-2xl font-bold text-white">{titre}</h1>
       <label className="flex flex-col gap-1.5 text-sm font-medium text-gray-300">
         Identifiant
-        <input name="login" required autoComplete="username" className={champ} />
+        <input
+          name="login"
+          required
+          autoComplete="username"
+          className={champ}
+        />
       </label>
       <label className="flex flex-col gap-1.5 text-sm font-medium text-gray-300">
         Mot de passe

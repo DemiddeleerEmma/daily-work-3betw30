@@ -12,7 +12,8 @@ const LOGIN_RE = /^[a-zA-Z0-9_.-]{3,30}$/;
 /** Crée le cookie de session signé : "login;signature". */
 async function ouvrirSession(login: string) {
   const secret = process.env.SECRET;
-  if (!secret) throw new Error("La variable d'environnement SECRET est manquante");
+  if (!secret)
+    throw new Error("La variable d'environnement SECRET est manquante");
 
   const signature = await hash(secret + login, 10);
   const cookieStore = await cookies();
