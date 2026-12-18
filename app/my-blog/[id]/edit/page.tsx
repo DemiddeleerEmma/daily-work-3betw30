@@ -2,14 +2,18 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleForm } from "../../_components/ArticleForm";
+import { DoitEtreConnecte } from "../../_components/DoitEtreConnecte";
 import { updateArticle } from "../../lib/actions";
 import { getArticleById, isValidId } from "../../lib/articles";
+import { getCurrentUser } from "@/app/lib/session";
 
 async function FormulaireModification({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
+  if (!(await getCurrentUser())) return <DoitEtreConnecte />;
+
   const { id } = await params;
   if (!isValidId(id)) notFound();
 

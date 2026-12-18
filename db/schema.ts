@@ -7,3 +7,9 @@ export const blogTable = pgTable("Article", {
   texte: text().notNull(),
 });
 export type Article = typeof blogTable.$inferSelect;
+
+export const usersTable = pgTable("users", {
+  id: uuid().defaultRandom().primaryKey(),
+  login: text().notNull().unique(),
+  password: text().notNull(),
+});

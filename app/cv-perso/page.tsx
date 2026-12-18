@@ -1,5 +1,5 @@
-import { collectRoutesUsingEdgeRuntime } from "next/dist/build/utils";
-import { HEAD_REQUEST_KEY } from "next/dist/shared/lib/segment-cache/segment-value-encoding";
+import { Suspense } from "react";
+import { Protege } from "../components/Protege";
 
 function Header(props: { level: 1 | 2 | 3 | 4; children: React.ReactNode }) {
   const classes = {
@@ -20,7 +20,7 @@ function Header(props: { level: 1 | 2 | 3 | 4; children: React.ReactNode }) {
   );
 }
 
-export default function PersonnalCV() {
+function CvContenu() {
   return (
     <div className="bg-gray-900 rounded-xl shadow p-4 text-white container mx-auto">
       <Header level={1}>Curriculum vitae - Demiddeleer Emma</Header>
@@ -80,7 +80,7 @@ export default function PersonnalCV() {
           href="https://www.linkedin.com/posts/ecam-brussels-engineering-school_les-%C3%A9tudiantes-en-2eme-bachelier-en-option-activity-7458452120791482368-TolZ?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAG9MB_8BOWhDO71vvvpx__qrvdEsqEupa1c"
           className="text-amber-200 hover:underline hover:text-amber-300 ml-4"
         >
-          site de l'ecam
+          site de l&apos;ecam
         </a>
       </p>
       <Header level={3}>Cyber Security Challenge Belgium 2025</Header>
@@ -107,5 +107,16 @@ export default function PersonnalCV() {
       <Header level={2}>Loisirs</Header>
       <p>Hockey sur gazon | Triathlon | Randonnée</p>
     </div>
+  );
+}
+
+/** Le CV est réservé aux utilisateurs connectés. */
+export default function PersonnalCV() {
+  return (
+    <Suspense fallback={<p className="p-6 text-center">Chargement…</p>}>
+      <Protege>
+        <CvContenu />
+      </Protege>
+    </Suspense>
   );
 }

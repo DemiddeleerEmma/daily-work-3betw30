@@ -1,6 +1,22 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { ArticleForm } from "../_components/ArticleForm";
+import { DoitEtreConnecte } from "../_components/DoitEtreConnecte";
 import { createArticle } from "../lib/actions";
+import { getCurrentUser } from "@/app/lib/session";
+
+// Lit le cookie de session : rendu à la requête, dans le <Suspense>.
+async function FormulaireCreation() {
+  if (!(await getCurrentUser())) return <DoitEtreConnecte />;
+
+  return (
+    <ArticleForm
+      titreFormulaire="Nouvel article"
+      action={createArticle}
+      libelleBouton="Publier"
+    />
+  );
+}
 
 export default function NouvelArticlePage() {
   return (
@@ -11,11 +27,11 @@ export default function NouvelArticlePage() {
       >
         ← Retour à la liste
       </Link>
-      <ArticleForm
-        titreFormulaire="Nouvel article"
-        action={createArticle}
-        libelleBouton="Publier"
-      />
+      <Suspense
+        fallback={<p className="text-center text-gray-500">Chargement…</p>}
+      >
+        <FormulaireCreation />
+      </Suspense>
     </>
   );
 }

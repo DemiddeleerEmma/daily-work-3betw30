@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { getArticles } from "./lib/articles";
+import { Protege } from "../components/Protege";
 
 const LONGUEUR_EXTRAIT = 160;
 
@@ -60,20 +61,21 @@ async function ListeArticles() {
 
 export default function BlogPage() {
   return (
-    <>
-      <div className="mb-8 flex justify-end">
-        <Link
-          href="/my-blog/new"
-          className="rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 px-6 py-2.5 font-semibold text-gray-950 transition hover:opacity-90 active:scale-[0.98]"
-        >
-          Nouvel article
-        </Link>
-      </div>
-      <Suspense
-        fallback={<p className="text-center text-gray-500">Chargement…</p>}
-      >
+    <Suspense
+      fallback={<p className="text-center text-gray-500">Chargement…</p>}
+    >
+      {/* Réservé aux utilisateurs connectés : rien n'est calculé sinon */}
+      <Protege>
+        <div className="mb-8 flex justify-end">
+          <Link
+            href="/my-blog/new"
+            className="rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 px-6 py-2.5 font-semibold text-gray-950 transition hover:opacity-90 active:scale-[0.98]"
+          >
+            Nouvel article
+          </Link>
+        </div>
         <ListeArticles />
-      </Suspense>
-    </>
+      </Protege>
+    </Suspense>
   );
 }
